@@ -4,6 +4,7 @@ from typing import List, Tuple
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
+from streamlit_autorefresh import st_autorefresh
 
 
 st.set_page_config(
@@ -222,13 +223,44 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# Session-backed playback state. The auto-refresh reruns this script at a
+# controlled rate while playback is active, creating a true live simulation.
+if "sim_playing" not in st.session_state:
+    st.session_state.sim_playing = False
+if "sim_time_slider" not in st.session_state:
+    st.session_state.sim_time_slider = 6.0
+
+play_col, reset_col, status_col = st.columns([1, 1, 3])
+with play_col:
+    if st.button("Ⅱ  Pause" if st.session_state.sim_playing else "▶  Play",
+                 use_container_width=True, type="primary"):
+        st.session_state.sim_playing = not st.session_state.sim_playing
+with reset_col:
+    if st.button("↺  Reset", use_container_width=True):
+        st.session_state.sim_time_slider = 0.0
+        st.session_state.sim_playing = False
+with status_col:
+    playback_label = "LIVE · wavefronts advancing" if st.session_state.sim_playing else "PAUSED · drag the time slider"
+    st.markdown(
+        f"<div style='padding:10px 4px;color:#9eb2c7;font:11px DM Mono,monospace;letter-spacing:.08em;'>"
+        f"{playback_label}</div>",
+        unsafe_allow_html=True,
+    )
+
+if st.session_state.sim_playing:
+    st_autorefresh(interval=100, key="doppler_simulation_refresh")
+    st.session_state.sim_time_slider += 0.08
+    if st.session_state.sim_time_slider >= 9.0:
+        st.session_state.sim_time_slider = 9.0
+        st.session_state.sim_playing = False
+
 time_cycles = st.slider(
     "Simulation time · emission cycles",
     min_value=0.0,
     max_value=9.0,
-    value=6.0,
     step=0.1,
-    help="One cycle is one period of the emitted wave. Scrub this control to follow the source and its wavefronts.",
+    key="sim_time_slider",
+    help="Press Play for continuous motion, or drag this control to inspect any instant.",
 )
 time_seconds = time_cycles / frequency
 
