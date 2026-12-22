@@ -382,6 +382,11 @@ with left:
         use_container_width=True,
         config={"displaylogo": False, "scrollZoom": True, "responsive": True},
     )
+    st.caption(
+        "The plot is a finite-time wavefront snapshot. The frequency readout uses the "
+        "steady-state classical Doppler relation; it does not wait for a wavefront "
+        "emitted at t = 0 to reach the observer."
+    )
     st.markdown(
         "<div class='legend-line'><span class='swatch' style='background:#54e2d1'></span>"
         "Successive circular wavefronts &nbsp; "
