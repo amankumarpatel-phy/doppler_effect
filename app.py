@@ -1,6 +1,3 @@
-import math
-from typing import List, Tuple
-
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
@@ -198,7 +195,7 @@ observer_speed = observer_beta * wave_speed
 lambda_0 = wave_speed / frequency
 frequency_ratio = (1.0 + beta_observer_signed) / (1.0 - beta_source_signed)
 observed_frequency = frequency * frequency_ratio
-observed_wavelength = wave_speed / observed_frequency
+wavefront_spacing_toward_observer = lambda_0 * (1.0 - beta_source_signed)
 shift_percent = (frequency_ratio - 1.0) * 100.0
 
 # -----------------------------------------------------------------------------#
@@ -304,7 +301,6 @@ def make_wavefront_figure(t_cycles: float) -> go.Figure:
             centre_x = -10.0 + beta_source_signed * emission_time
             x = centre_x + radius * np.cos(circle_theta)
             y = radius * np.sin(circle_theta)
-            age = t_cycles - emission_time
             # Alternate subtle tones to make individual emission events legible.
             line_color = "#54e2d1" if index % 2 == 0 else "#7aa7ff"
             fig.add_trace(
@@ -401,7 +397,8 @@ with right:
     with m1:
         st.metric("Observed frequency", f"{observed_frequency:,.1f} Hz", f"{shift_percent:+.1f}%")
     with m2:
-        st.metric("Observed wavelength", f"{observed_wavelength:.3f} m")
+        st.metric("Wavefront spacing", f"{wavefront_spacing_toward_observer:.3f} m")
+    st.caption("Along the source–observer line; set by source motion, not observer speed.")
 
     m3, m4 = st.columns(2)
     with m3:
@@ -416,7 +413,7 @@ with right:
         "f<sub>obs</sub> = f<sub>0</sub> "
         "<span style='white-space:nowrap'>(c + v<sub>o</sub>)</span> / "
         "<span style='white-space:nowrap'>(c − v<sub>s</sub>)</span>"
-        "<small>Use signed velocities: positive when moving towards the other body.</small>"
+        "<small>Signed velocities are positive when each body moves towards the other. Observer motion changes encounter rate, not medium-frame wavefront spacing.</small>"
         "</div>",
         unsafe_allow_html=True,
     )
@@ -432,9 +429,9 @@ with right:
     if abs(shift_percent) < 0.05:
         interpretation = "No appreciable frequency shift: the relative radial motion is zero."
     elif shift_percent > 0:
-        interpretation = "The received frequency is higher. The wavefronts reach the observer more frequently: an upward pitch shift."
+        interpretation = "The received frequency is higher: wavefronts pass the observer more frequently, producing an upward pitch shift."
     else:
-        interpretation = "The received frequency is lower. The wavefronts reach the observer less frequently: a downward pitch shift."
+        interpretation = "The received frequency is lower: wavefronts pass the observer less frequently, producing a downward pitch shift."
     st.markdown(
         f"<div class='callout'><b>PHYSICAL INTERPRETATION</b><br>{interpretation}</div>",
         unsafe_allow_html=True,
