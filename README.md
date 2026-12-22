@@ -4,7 +4,7 @@ An interactive Streamlit simulation for teaching the **classical Doppler effect*
 
 ## Features
 
-- Animated-style 2D wavefront model that can be explored with a simulation-time slider.
+- Live 2D wavefront simulation with Play/Pause, Reset, and a simulation-time scrubber.
 - Independent controls for source speed, observer speed, and each direction of motion.
 - Three preset propagation media (air, water, and steel), plus custom wave speed.
 - Live calculation of observed frequency, observed wavelength, and frequency shift.
@@ -45,7 +45,7 @@ Then open the local URL printed by Streamlit (usually http://localhost:8501).
 ## Project files
 
 - `app.py` — simulation and interface.
-- `requirements.txt` — Python dependencies.
+- `requirements.txt` — Python dependencies, including the animation refresh helper.
 
 ---
 
