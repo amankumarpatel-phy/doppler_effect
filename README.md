@@ -20,7 +20,7 @@ For classical sound waves in a stationary medium,
 f_{\mathrm{obs}} = f_0 \frac{c + v_o}{c - v_s}
 \]
 
-where signed radial velocities are positive when the observer and source move towards one another. The wavefront view is normalized to the wavelength emitted by a stationary source, \(\lambda_0=c/f_0\).
+where signed radial velocities are positive when each body moves towards the other. The wavefront view is normalized to the wavelength emitted by a stationary source, \(\lambda_0=c/f_0\). The forward wavefront spacing is \(\lambda=\lambda_0(1-v_s/c)\); observer motion changes the rate of wavefront encounters, not the spacing of wavefronts in the stationary medium.
 
 The wavefront plot is a finite-time spatial snapshot, while the frequency readout uses the steady-state Doppler relation. This is a classical, subsonic model; it does not model relativistic light Doppler shift, shock waves, or supersonic motion.
 
