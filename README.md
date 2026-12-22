@@ -1,0 +1,52 @@
+# Doppler Effect — Wavefront Laboratory
+
+An interactive Streamlit simulation for teaching the **classical Doppler effect** with a moving source and a moving observer.
+
+## Features
+
+- Animated-style 2D wavefront model that can be explored with a simulation-time slider.
+- Independent controls for source speed, observer speed, and each direction of motion.
+- Three preset propagation media (air, water, and steel), plus custom wave speed.
+- Live calculation of observed frequency, observed wavelength, and frequency shift.
+- A response curve showing how the observed frequency varies with source speed.
+- Explanatory notes covering the physical model and its assumptions.
+- Fixed viewport footer: **Made by Aman Kumar Patel**.
+
+## Physics model
+
+For classical sound waves in a stationary medium,
+
+\[
+f_{\mathrm{obs}} = f_0 \frac{c + v_o}{c - v_s}
+\]
+
+where signed radial velocities are positive when the observer and source move towards one another. The wavefront view is normalized to the wavelength emitted by a stationary source, \(\lambda_0=c/f_0\).
+
+This is a classical, subsonic model. It does not model relativistic light Doppler shift, shock waves, or supersonic motion.
+
+## Run locally
+
+Python 3.9+ is recommended.
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+Then open the local URL printed by Streamlit (usually http://localhost:8501).
+
+## Deploy with Streamlit Community Cloud
+
+1. Sign in to Streamlit Community Cloud with GitHub.
+2. Select **Create app** and choose this repository.
+3. Set the branch to `main` and the main file path to `app.py`.
+4. Deploy.
+
+## Project files
+
+- `app.py` — simulation and interface.
+- `requirements.txt` — Python dependencies.
+
+---
+
+Made by **Aman Kumar Patel**
