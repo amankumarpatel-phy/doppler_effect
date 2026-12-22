@@ -7,7 +7,7 @@ An interactive Streamlit simulation for teaching the **classical Doppler effect*
 - Live 2D wavefront simulation with Play/Pause, Reset, and a simulation-time scrubber.
 - Independent controls for source speed, observer speed, and each direction of motion.
 - Three preset propagation media (air, water, and steel), plus custom wave speed.
-- Live calculation of observed frequency, observed wavelength, and frequency shift.
+- Live calculation of observed frequency, forward wavefront spacing, and frequency shift.
 - A response curve showing how the observed frequency varies with source speed.
 - Explanatory notes covering the physical model and its assumptions.
 - Fixed viewport footer: **Made by Aman Kumar Patel**.
@@ -22,7 +22,7 @@ f_{\mathrm{obs}} = f_0 \frac{c + v_o}{c - v_s}
 
 where signed radial velocities are positive when the observer and source move towards one another. The wavefront view is normalized to the wavelength emitted by a stationary source, \(\lambda_0=c/f_0\).
 
-This is a classical, subsonic model. It does not model relativistic light Doppler shift, shock waves, or supersonic motion.
+The wavefront plot is a finite-time spatial snapshot, while the frequency readout uses the steady-state Doppler relation. This is a classical, subsonic model; it does not model relativistic light Doppler shift, shock waves, or supersonic motion.
 
 ## Run locally
 
